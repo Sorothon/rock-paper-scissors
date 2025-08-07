@@ -21,13 +21,13 @@ function getComputerChoice() {
     let compSelect = Math.floor(Math.random() * 3 ) + 1;
     let compChoice = ""
 
-    if (compSelect = 1) {
+    if (compSelect === 1) {
         compChoice = "Rock"
     }
-    else if (compSelect = 2) {
+    else if (compSelect === 2) {
         compChoice = "Paper"
     }
-    else if (compSelect = 3) {
+    else if (compSelect === 3) {
         compChoice = "Scissors"
     }
     return compChoice;
