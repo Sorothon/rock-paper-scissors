@@ -17,4 +17,3 @@
 //DISPLAY play again option
 //INIT entire game
 
-console.log("Hello, World");
