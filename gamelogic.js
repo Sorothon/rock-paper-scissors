@@ -32,3 +32,8 @@ function getComputerChoice() {
     }
     return compChoice;
 }
+
+function getHumanChoice () {
+    let humanChoice = prompt("Please choose Rock, Paper, or Scissors: ")
+    return humanChoice;
+}
