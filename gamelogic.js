@@ -19,6 +19,7 @@
 
 let humanScore = 0
 let computerScore = 0
+let roundCounter = 0
 
 function getComputerChoice() {
     let compLogic = Math.floor(Math.random() * 3 ) + 1;
@@ -88,8 +89,6 @@ function playRound () {
 }
 
 function playGame(){
-   let roundCounter = 0
-   
    if (roundCounter < 5){
     playRound()
     roundCounter += 1
@@ -101,6 +100,9 @@ function playGame(){
         } 
         else if (humanScore < computerScore){
             console.log("YOU LOSE!")
+        }
+        else if (humanScore === computerScore){
+            console.log("TIED")
         }
 
    }
