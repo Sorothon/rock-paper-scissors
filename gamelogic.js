@@ -86,3 +86,22 @@ function playRound () {
     }
 
 }
+
+function playGame(){
+   let roundCounter = 0
+   
+   if (roundCounter < 5){
+    playRound()
+    roundCounter += 1
+    console.log(`The score is ${humanScore} to ${computerScore}!`);
+   }
+   else if (roundCounter = 5){
+        if (humanScore > computerScore){
+            console.log("YOU WIN!!!")
+        } 
+        else if (humanScore < computerScore){
+            console.log("YOU LOSE!")
+        }
+
+   }
+}
