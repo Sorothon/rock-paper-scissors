@@ -18,7 +18,7 @@
 //INIT entire game
 
 function getComputerChoice() {
-    let compSelect = (Math.random() * 3 ) + 1;
+    let compSelect = Math.floor(Math.random() * 3 ) + 1;
     let compChoice = ""
 
     if (compSelect = 1) {
