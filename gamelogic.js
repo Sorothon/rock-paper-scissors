@@ -21,22 +21,68 @@ let humanScore = 0
 let computerScore = 0
 
 function getComputerChoice() {
-    let compSelect = Math.floor(Math.random() * 3 ) + 1;
-    let compChoice = ""
+    let compLogic = Math.floor(Math.random() * 3 ) + 1;
+    let compSelect = ""
 
-    if (compSelect === 1) {
-        compChoice = "Rock"
+    if (compLogic === 1) {
+        compSelect = "Rock"
     }
-    else if (compSelect === 2) {
-        compChoice = "Paper"
+    else if (compLogic === 2) {
+        compSelect = "Paper"
     }
-    else if (compSelect === 3) {
-        compChoice = "Scissors"
+    else if (compLogic === 3) {
+        compSelect = "Scissors"
     }
-    return compChoice;
+    return compSelect;
 }
 
 function getHumanChoice () {
-    let humanChoice = prompt("Please choose Rock, Paper, or Scissors: ")
-    return humanChoice;
+    let humanSelect = prompt("Please choose Rock, Paper, or Scissors: ")
+    return humanSelect;
+}
+
+function playRound () {
+    let humanChoice = getHumanChoice();
+    let compChoice = getComputerChoice();
+
+    if (humanChoice === "Rock") {
+        if (compChoice === "Paper") {
+            computerScore += 1
+            console.log("You lose! Paper beats Rock")
+        }
+        else if (compChoice === "Scissors") {
+            humanScore += 1
+            console.log("You Win! Rock beats Scissors")
+        }
+        else if (compChoice === "Rock"){
+            console.log("TIED")
+        }
+    }
+    else if (humanChoice === "Paper") {
+        if (compChoice === "Scissors") {
+            computerScore += 1
+            console.log("You lose! Scissors beats Rock")
+        }
+        else if (compChoice === "Rock") {
+            humanScore += 1
+            console.log("You Win! Paper beats Rock")
+        }
+        else if (compChoice === "Paper"){
+            console.log("TIED")
+        }
+    }
+    else if (humanChoice === "Scissors") {
+        if (compChoice === "Rock") {
+            computerScore += 1
+            console.log("You lose! Rock beats Scissors")
+        }
+        else if (compChoice === "Paper") {
+            humanScore += 1
+            console.log("You Win! Scissors beats Paper")
+        }
+        else if (compChoice === "Scissors"){
+            console.log("TIED")
+        }
+    }
+
 }
