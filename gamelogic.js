@@ -19,7 +19,7 @@
 
 let humanScore = 0
 let computerScore = 0
-let roundCounter = 0
+let roundCounter = 1
 
 function getComputerChoice() {
     let compLogic = Math.floor(Math.random() * 3 ) + 1;
@@ -45,7 +45,7 @@ function getHumanChoice () {
 function playRound () {
     let humanChoice = getHumanChoice();
     let compChoice = getComputerChoice();
-
+    roundCounter += 1
     if (humanChoice === "Rock") {
         if (compChoice === "Paper") {
             computerScore += 1
@@ -89,12 +89,15 @@ function playRound () {
 }
 
 function playGame(){
-   if (roundCounter < 5){
     playRound()
-    roundCounter += 1
+    playRound()
+    playRound()
+    playRound()
+    playRound()
+    if (roundCounter <= 5){
     console.log(`The score is ${humanScore} to ${computerScore}!`);
    }
-   else if (roundCounter = 5){
+   else if (roundCounter > 5){
         if (humanScore > computerScore){
             console.log("YOU WIN!!!")
         } 
