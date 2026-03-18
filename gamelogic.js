@@ -36,58 +36,98 @@ function getComputerChoice() {
     }
     return compSelect;
 }
-
-function getHumanChoice () {
-    let humanSelect = prompt("Please choose Rock, Paper, or Scissors: ")
-    return humanSelect;
-}
-
 function playRound () {
-    let humanChoice = getHumanChoice();
-    let compChoice = getComputerChoice();
     roundCounter += 1
     if (humanChoice === "Rock") {
         if (compChoice === "Paper") {
             computerScore += 1
-            console.log("You lose! Paper beats Rock")
         }
         else if (compChoice === "Scissors") {
             humanScore += 1
-            console.log("You Win! Rock beats Scissors")
-        }
-        else if (compChoice === "Rock"){
-            console.log("TIED")
         }
     }
     else if (humanChoice === "Paper") {
         if (compChoice === "Scissors") {
             computerScore += 1
-            console.log("You lose! Scissors beats Rock")
         }
         else if (compChoice === "Rock") {
             humanScore += 1
-            console.log("You Win! Paper beats Rock")
-        }
-        else if (compChoice === "Paper"){
-            console.log("TIED")
         }
     }
     else if (humanChoice === "Scissors") {
         if (compChoice === "Rock") {
             computerScore += 1
-            console.log("You lose! Rock beats Scissors")
         }
         else if (compChoice === "Paper") {
             humanScore += 1
-            console.log("You Win! Scissors beats Paper")
-        }
-        else if (compChoice === "Scissors"){
-            console.log("TIED")
         }
     }
 
 }
 
-function playGame(){
-    // document.querySelector(button);
-}
+
+const btns = document.querySelectorAll("button");
+const mainBody = document.querySelector("body");
+const roundDisplay = document.createElement("h3");
+const displayChoice = document.createElement("p");
+const displayCompChoice = document.createElement("p")
+const displayScore = document.createElement("h4")
+
+btns.forEach((btn) => {
+btn.addEventListener("click", () => {
+    if (roundCounter < 5){ 
+        roundDisplay.textContent = "Round: " + roundCounter;
+        mainBody.appendChild(roundDisplay);
+
+        humanChoice = btn.getAttribute("class");
+        
+        displayChoice.textContent ="You chose: " + humanChoice;
+        mainBody.appendChild(displayChoice);
+
+        compChoice = getComputerChoice();
+        
+        displayCompChoice.textContent = "Computer chose: " + compChoice;
+        mainBody.appendChild(displayCompChoice);
+
+        playRound()
+
+        displayScore.textContent = "The score is Human: " + humanScore + " vs Computer: " + computerScore
+        mainBody.appendChild(displayScore)
+
+        
+    }
+
+    else {
+        roundDisplay.textContent = "Round: " + roundCounter;
+        mainBody.appendChild(roundDisplay);
+
+        humanChoice = btn.getAttribute("class");
+        
+        displayChoice.textContent ="You chose: " + humanChoice;
+        mainBody.appendChild(displayChoice);
+
+        compChoice = getComputerChoice();
+        
+        displayCompChoice.textContent = "Computer chose: " + compChoice;
+        mainBody.appendChild(displayCompChoice);
+
+        playRound()
+
+        displayScore.textContent = "The score is Human: " + humanScore + " vs Computer: " + computerScore
+        mainBody.appendChild(displayScore)
+
+        const displayGameEnd = document.createElement("h2");
+        if (humanScore > computerScore) {
+           displayGameEnd.textContent = "You Win!!!" 
+        }
+        else if (humanScore < computerScore) {
+            displayGameEnd.textContent = "You Lose!!!"
+        }
+        else if (humanScore == computerScore) {
+            displayGameEnd.textContent = "It's a Tie!!!"
+        }
+        mainBody.appendChild(displayGameEnd);
+    }
+    });
+});
+
