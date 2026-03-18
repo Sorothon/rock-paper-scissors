@@ -89,24 +89,5 @@ function playRound () {
 }
 
 function playGame(){
-    playRound()
-    playRound()
-    playRound()
-    playRound()
-    playRound()
-    if (roundCounter <= 5){
-    console.log(`The score is ${humanScore} to ${computerScore}!`);
-   }
-   else if (roundCounter > 5){
-        if (humanScore > computerScore){
-            console.log("YOU WIN!!!")
-        } 
-        else if (humanScore < computerScore){
-            console.log("YOU LOSE!")
-        }
-        else if (humanScore === computerScore){
-            console.log("TIED")
-        }
 
-   }
 }
